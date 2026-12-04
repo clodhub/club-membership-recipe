@@ -1,0 +1,154 @@
+{
+  "format": 3,
+  "name": "pkg:clod/com.clodhub/club-membership-recipe",
+  "version": "0.1.0",
+  "title": "Club Membership",
+  "summary": "Members, events, registration and attendance with local records, no paid account and portable export. Unreviewed evaluation example.",
+  "category": "people-and-accounts",
+  "tags": [
+    "clubs",
+    "membership",
+    "events",
+    "attendance"
+  ],
+  "targets": {
+    "client": [
+      "web"
+    ],
+    "server": [
+      "own-hardware"
+    ]
+  },
+  "components": [
+    {
+      "id": "records",
+      "class": {
+        "digest": "5fb144f48258b309c88ed423c3fb647e0ac89c3f4907b8e0249e49d407f1b5e6",
+        "name": "pkg:clod/com.clodhub/records-class",
+        "version": "1.1.0"
+      },
+      "preferred": {
+        "name": "pkg:clod/com.clodhub/memory-records",
+        "version": "0.2.0"
+      },
+      "configuration": {
+        "database": "club"
+      },
+      "includedWhen": null
+    }
+  ],
+  "jobs": [],
+  "questions": [
+    {
+      "id": "clubName",
+      "question": "What is the club called?",
+      "ask": "default",
+      "askAgent": "Use the default for evaluation; ask the owner before using real content.",
+      "type": "text",
+      "default": "Example Club",
+      "effects": [
+        {
+          "sets": {
+            "application.clubName": "$clubName"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "question": "Use example content or real club content?",
+      "ask": "default",
+      "askAgent": "Use the default for evaluation; ask the owner before using real content.",
+      "type": "choice",
+      "default": "demo",
+      "effects": [
+        {
+          "sets": {
+            "application.mode": "$mode"
+          }
+        }
+      ],
+      "options": [
+        "demo",
+        "live"
+      ]
+    },
+    {
+      "id": "database",
+      "question": "What should the local data file be called?",
+      "ask": "default",
+      "askAgent": "Use the default for evaluation; ask the owner before using real content.",
+      "type": "text",
+      "default": "club",
+      "effects": [
+        {
+          "sets": {
+            "records.database": "$database"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adminTokenEnv",
+      "question": "Which environment variable holds the access token?",
+      "ask": "default",
+      "askAgent": "Use the default for evaluation; ask the owner before using real content.",
+      "type": "text",
+      "default": "CLUB_ADMIN_TOKEN",
+      "effects": [
+        {
+          "sets": {
+            "application.adminTokenEnv": "$adminTokenEnv"
+          }
+        }
+      ],
+      "askWhen": "mode == 'live'"
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "records",
+        "port": "records"
+      },
+      "target": {
+        "instance": "application",
+        "port": "records"
+      }
+    }
+  ],
+  "tests": {
+    "defaultAnswers": {
+      "clubName": "Example Club",
+      "mode": "demo",
+      "database": "club",
+      "adminTokenEnv": "CLUB_ADMIN_TOKEN"
+    },
+    "answerSets": [
+      {
+        "id": "reading-group",
+        "answers": {
+          "clubName": "Example Reading Group",
+          "mode": "demo",
+          "database": "club",
+          "adminTokenEnv": "CLUB_ADMIN_TOKEN"
+        }
+      },
+      {
+        "id": "cycling-club",
+        "answers": {
+          "clubName": "Example Cycling Club",
+          "mode": "demo",
+          "database": "club",
+          "adminTokenEnv": "CLUB_ADMIN_TOKEN"
+        }
+      }
+    ]
+  },
+  "page": {
+    "description": "page/description.md",
+    "diagram": "page/diagram.svg",
+    "screenshots": []
+  },
+  "instructions": "INSTRUCTIONS.md"
+}
