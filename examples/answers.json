@@ -1,0 +1,6 @@
+{
+  "clubName": "Example Club",
+  "mode": "demo",
+  "database": "club",
+  "adminTokenEnv": "CLUB_ADMIN_TOKEN"
+}

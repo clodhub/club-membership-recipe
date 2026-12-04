@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Membership</title>
+<style>
+:root{font:16px/1.5 system-ui;color:#17233a;background:#f4f6fb}*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:2rem}header{margin-bottom:2rem}h1{font-size:2.4rem;margin-bottom:.3rem}h2{font-size:1.35rem}.notice{background:#fff0c2;padding:.8rem;border-radius:.5rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}section{padding:1.4rem;background:white;border:1px solid #d5dce7;border-radius:1rem}label{display:block;margin:.7rem 0}input,select,button{font:inherit;padding:.65rem;border:1px solid #758198;border-radius:.4rem}input,select{width:100%;margin-top:.25rem}button{background:#254c92;color:white;cursor:pointer;margin:.3rem .3rem .3rem 0}button.secondary{background:white;color:#254c92}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce6700;outline-offset:3px}ul{list-style:none;padding:0}li{padding:.75rem 0;border-bottom:1px solid #e2e7ef}.muted{color:#4d5c74}.error{color:#a11623;min-height:1.6rem}small{display:block}footer{margin-top:2rem}
+</style><script src="/club.js" defer></script></head><body>
+<header><p class="muted">ClodHub evaluation recipe</p><h1 id="club-name">Club Membership</h1><p>Members, events, registrations and attendance in one small application.</p>
+<p class="notice">Untested evaluation software. Example people and events are clearly marked. The server listens only on this computer.</p>
+<label>Access token, when configured<input id="access-token" type="password" autocomplete="off"></label><button id="refresh">Load club</button><p id="message" class="error" role="status"></p></header>
+<main class="grid">
+<section><h2>Members</h2><form id="member-form"><label>Name<input name="name" required maxlength="120"></label><label>Email, optional<input name="email" type="email" maxlength="200"></label><button>Add member</button></form><ul id="members"></ul></section>
+<section><h2>Events</h2><form id="event-form"><label>Title<input name="title" required maxlength="160"></label><label>Date and time<input name="startsAt" type="datetime-local" required></label><label>Capacity<input name="capacity" type="number" min="1" max="5000" value="20" required></label><button>Add event</button></form><ul id="events"></ul></section>
+<section><h2>Registration and attendance</h2><form id="registration-form"><label>Member<select name="memberId" id="member-choice" required></select></label><label>Event<select name="eventId" id="event-choice" required></select></label><button>Register member</button></form><ul id="registrations"></ul></section>
+</main><footer><button id="export" class="secondary">Export records</button><button id="remove-examples" class="secondary">Remove example records</button><p class="muted">No payment, email or database account is required. Records stay in this application's data folder.</p><small>Copyright Level N Ltd 2026</small></footer>
+</body></html>

@@ -1,0 +1,17 @@
+{
+  "id": "com.clodhub.club-membership",
+  "name": "Club Membership",
+  "kind": "application",
+  "revision": "0.2.0",
+  "status": "example",
+  "ports": [
+    {
+      "id": "records",
+      "name": "Records",
+      "direction": "in",
+      "type": "com.clodhub/records",
+      "required": true
+    }
+  ],
+  "settings": []
+}
