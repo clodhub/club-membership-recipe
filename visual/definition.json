@@ -1,0 +1,52 @@
+{
+  "id": "com.clodhub.club-membership",
+  "name": "Club Membership",
+  "kind": "application",
+  "revision": "0.3.0",
+  "status": "example",
+  "ports": [
+    {
+      "id": "transactional-state",
+      "name": "transactional-state",
+      "direction": "in",
+      "type": "com.clodhub/transactional-state",
+      "required": true
+    },
+    {
+      "id": "capacity-reservations",
+      "name": "capacity-reservations",
+      "direction": "in",
+      "type": "com.clodhub/capacity-reservations",
+      "required": true
+    },
+    {
+      "id": "memberships",
+      "name": "memberships",
+      "direction": "in",
+      "type": "com.clodhub/memberships",
+      "required": true
+    },
+    {
+      "id": "event-schedules",
+      "name": "event-schedules",
+      "direction": "in",
+      "type": "com.clodhub/event-schedules",
+      "required": true
+    },
+    {
+      "id": "event-registration",
+      "name": "event-registration",
+      "direction": "in",
+      "type": "com.clodhub/event-registration",
+      "required": true
+    },
+    {
+      "id": "attendance",
+      "name": "attendance",
+      "direction": "in",
+      "type": "com.clodhub/attendance",
+      "required": true
+    }
+  ],
+  "settings": []
+}

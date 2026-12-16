@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "jobs": [
+    "club-membership"
+  ],
+  "profiles": [
+    {
+      "id": "local",
+      "load": {},
+      "cost": "none",
+      "regions": [
+        "any"
+      ],
+      "compliance": [],
+      "notes": "Single local process; performance is unmeasured."
+    }
+  ],
+  "notes": "No paid account. Application behaviour has not been tested."
+}
